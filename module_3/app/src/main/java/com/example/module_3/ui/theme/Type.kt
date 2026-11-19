@@ -8,7 +8,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import com.example.module_3.R
 
-// Set of Material typography styles to start with
 val Typography = Typography(
     bodyLarge = TextStyle(
         fontFamily = FontFamily.Default,
@@ -17,26 +16,39 @@ val Typography = Typography(
         lineHeight = 24.sp,
         letterSpacing = 0.5.sp
     )
-    /* Other default text styles to override
-    titleLarge = TextStyle(
-        fontFamily = FontFamily.Default,
-        fontWeight = FontWeight.Normal,
-        fontSize = 22.sp,
-        lineHeight = 28.sp,
-        letterSpacing = 0.sp
-    ),
-    labelSmall = TextStyle(
-        fontFamily = FontFamily.Default,
-        fontWeight = FontWeight.Medium,
-        fontSize = 11.sp,
-        lineHeight = 16.sp,
-        letterSpacing = 0.5.sp
-    )
-    */
 )
 
 val MyFont = FontFamily(
-    Font(R.font.Tiny5DuoRegular),
-    Font(R.font.Tiny5DuoBold, FontWeight.Bold),
-    Font(R.font.BBHBogleRegular, FontWeight.Thin),
+    Font(R.font.tiny5duoregular),
+    Font(R.font.tiny5duobold, FontWeight.Bold),
+    Font(R.font.tiny5duothin, FontWeight.Thin),
+)
+
+val CustomTypography = Typography(
+    displayLarge = TextStyle(
+        fontFamily = MyFont,
+        fontWeight = FontWeight.Bold,
+        fontSize = 36.sp
+    ),
+    displayMedium = TextStyle(
+        fontFamily = MyFont,
+        fontWeight = FontWeight.Thin,
+        fontSize = 20.sp
+    ),
+    labelSmall = TextStyle(
+        fontFamily = MyFont,
+        fontWeight = FontWeight.Normal,
+        fontSize = 14.sp
+    ),
+    titleLarge = TextStyle(
+        fontFamily = MyFont,
+        fontWeight = FontWeight.Bold,
+        fontSize = 22.sp
+    ),
+    bodyLarge = TextStyle(
+        fontFamily = MyFont,
+        fontWeight = FontWeight.Normal,
+        fontSize = 16.sp
     )
+)
+
