@@ -26,18 +26,22 @@ object AppModule {
     }
 }
 
-class TodoViewModel(context: Context) : ViewModel() {
+// Добавляем open перед class
+open class TodoViewModel(context: Context) : ViewModel() {
     private val getTodosUseCase = AppModule.provideGetTodosUseCase(context)
     private val toggleTodoUseCase = AppModule.provideToggleTodoUseCase(context)
 
     private val _todos = MutableStateFlow<List<TodoItem>>(emptyList())
-    val todos: StateFlow<List<TodoItem>> = _todos
+
+    // Добавляем open перед val
+    open val todos: StateFlow<List<TodoItem>> = _todos
 
     init {
         loadTodos()
     }
 
-    fun loadTodos() {
+    // Добавляем open перед fun
+    open fun loadTodos() {
         viewModelScope.launch {
             _todos.value = getTodosUseCase()
         }
@@ -46,7 +50,7 @@ class TodoViewModel(context: Context) : ViewModel() {
     fun toggleTodo(id: Int) {
         viewModelScope.launch {
             toggleTodoUseCase(id)
-            loadTodos() // Перезагружаем список после изменения
+            loadTodos()
         }
     }
 }
